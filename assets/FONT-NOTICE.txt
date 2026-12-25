@@ -1,0 +1,4 @@
+Open Sans Condensed Bold, subset in display.woff.
+Digitized data copyright (c) 2010–2011, Google Corporation.
+Licensed under Apache License, Version 2.0 (see FONT-LICENSE.txt).
+Original font from Debian fonts-open-sans. Font subset retains Russian, basic Latin and punctuation.

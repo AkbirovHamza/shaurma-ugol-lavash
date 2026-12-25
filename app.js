@@ -23,17 +23,21 @@
  function node(tag,cls,txt){let e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
  function button(label,cls,fn){let e=node('button',cls,label);e.type='button';e.addEventListener('click',fn);return e;}
  function refresh(){let count=sumQty();$('#bagCount').textContent=count;$('#bagBtn').setAttribute('aria-label','Корзина: '+count+' позиций, '+money(total()));$('#mobileCount').textContent='· '+count;$('#mobileTotal').textContent=money(total());$('#mobileCart').hidden=false;document.body.classList.add('has-cart');$('#repeat').hidden=!last.length;}
- function commit(){const ok=safeSet(K,cart);refresh();if(!ok)toast('Хранилище недоступно: корзина останется до закрытия страницы.');}
+ function commit(){const ok=safeSet(K,cart);refresh();pulseCart();if(!ok)toast('Хранилище недоступно: корзина останется до закрытия страницы.');}
+ // Only brief tactile feedback; no timers or layout shifts, and motion preferences are respected.
+ function pulseCart(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  for(const el of [$('#bagCount'),$('#mobileTotal')]){if(!el?.animate)continue;el.getAnimations?.().forEach(a=>a.cancel());el.animate([{transform:'scale(1)'},{transform:'scale(1.1)'},{transform:'scale(1)'}],{duration:225,easing:'ease-out'});}
+ }
  for(const [key,name] of Object.entries(S.categories)){
   const b=button(name,'filter',()=>{cat=key;drawMenu();});b.dataset.type=key;$('#filters').append(b);
  }
  function drawMenu(){
   $$('#filters button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.type===cat)));let grid=$('#grid');grid.replaceChildren();
   S.items.forEach((p,index)=>{if(cat!=='all'&&p.type!==cat)return;let a=node('article','item');a.dataset.id=p.id;
-   const pic=node('div','thumb'),img=node('img');img.src='assets/'+p.id+'.svg';img.width=360;img.height=170;img.style.height='auto';img.alt='';img.loading='lazy';
-   pic.append(img,node('span','fig','РИС. '+String(index+1).padStart(2,'0')),node('small','',p.size+(p.accent?' · '+p.accent:'')));
+   const pic=node('div','thumb'),img=node('img');img.src='assets/'+p.id+'.webp';img.width=680;img.height=680;img.alt=p.name+' — иллюстрация подачи';img.loading='lazy';img.decoding='async';
+   pic.append(img);if(p.accent)pic.append(node('small','',p.accent));
    let foot=node('div','buyrow');const b=button(p.type==='wrap'?'Собрать':'Добавить','buy',()=>openProduct(p));b.setAttribute('aria-label',(p.type==='wrap'?'Собрать: ':'Добавить: ')+p.name);let plus=node('span','','+');plus.setAttribute('aria-hidden','true');b.append(plus);foot.append(node('b','money',money(p.price)),b);
-   a.append(pic,node('h3','',p.name),node('p','',p.ingredients),foot);grid.append(a);
+   let info=node('div','item-info');info.append(node('span','item-meta',S.categories[p.type]+' · '+p.size),node('h3','',p.name),node('p','',p.ingredients),foot);a.append(pic,info);grid.append(a);
   });
  }
  function openProduct(p){current=p;qty=1;selected=[];$('#prodName').textContent=p.name;$('#prodDesc').textContent=p.size+' · '+p.ingredients;
@@ -81,10 +85,22 @@
   $('#readyNote').textContent=hasUser?'Черновик для @'+u+'. Нажмите «Отправить» в Telegram. Если он не открылся, используйте кнопку ниже или скопируйте заказ.':'Демо: выбранный получатель не задан. Выберите чат вручную или скопируйте текст.';
   last=cart.map(r=>({...r,ex:[...r.ex]}));safeSet(LAST,last);refresh();ready=true;renderCart();$('#tgLink').focus();$('#tgLink').click();
  });
- $('#copy').onclick=async()=>{const t=$('#out');let ok=false;try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t.value);ok=true;}}catch{}
-  if(!ok){t.focus();t.select();try{ok=document.execCommand('copy');}catch{}}
-  $('#copy').textContent=ok?'Скопировано ✓':'Выделено: скопируйте';setTimeout(()=>$('#copy').textContent='Скопировать заказ',2300);};
+ $('#copy').onclick=async()=>{
+  const t=$('#out'),b=$('#copy');if(b.disabled)return;b.disabled=true;
+  // Try the selected-text copy while the click's permission is still active; modern Clipboard API is a fallback.
+  let ok=false;t.focus();t.select();try{ok=document.execCommand('copy');}catch{}
+  if(!ok&&navigator.clipboard&&window.isSecureContext){b.textContent='Копирую…';try{ok=await Promise.race([navigator.clipboard.writeText(t.value).then(()=>true),new Promise(resolve=>setTimeout(()=>resolve(false),700))]);}catch{}}
+  if(!ok){t.focus();t.select();}else b.focus({preventScroll:true});
+  b.disabled=false;b.textContent=ok?'Скопировано ✓':'Выделено: скопируйте';
+  setTimeout(()=>{if(!b.disabled)b.textContent='Скопировать заказ'},2300);
+ };
  $('#editOrder').onclick=()=>{ready=false;renderCart();$('#customer').focus();};
  $('#heroHours').textContent=$('#contactHours').textContent=S.hours;$('#heroAddress').textContent=$('#contactAddress').textContent=S.address;$('#map').href=S.map;
  drawMenu();refresh();
+ // Reveal once when the menu first enters view. Cards stay visible even if JS or motion is disabled.
+ if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const grid=$('#grid'),observer=new IntersectionObserver(entries=>{
+   if(entries.some(entry=>entry.isIntersecting)){grid.classList.add('menu-motion');observer.disconnect();}
+  },{rootMargin:'0px 0px -35px 0px',threshold:.04});observer.observe(grid);
+ }
 })();

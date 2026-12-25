@@ -2,7 +2,7 @@
 window.SHOP=Object.freeze({
  brand:'Уголь и лаваш', telegram:'terpen11e', city:'Казань',
  address:'Гастродвор, павильон 07', hours:'Ежедневно, 11:00–23:00',
- map:'https://yandex.ru/maps/43/kazan/?text=%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D1%8C%20%D0%BC%D0%B5%D1%82%D1%80%D0%BE%20%D0%9F%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D1%8C%20%D0%93%D0%B0%D0%B1%D0%B4%D1%83%D0%BB%D0%BB%D1%8B%20%D0%A2%D1%83%D0%BA%D0%B0%D1%8F',
+ map:'https://www.openstreetmap.org/?mlat=55.78559&mlon=49.12496#map=17/55.78559/49.12496',
  categories:{all:'Всё меню',wrap:'Шаурма',side:'Закуски',drink:'Напитки'},
  extras:[
   {id:'cheese',name:'Сыр',price:40},{id:'hot',name:'Острый соус',price:20},
