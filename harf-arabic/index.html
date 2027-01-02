@@ -5,9 +5,9 @@
 <meta name="theme-color" content="#191a32">
 <meta name="description" content="Харф: изучайте 28 букв арабского алфавита по карточкам, урокам и коротким заданиям.">
 <title>Харф · Арабский алфавит</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2313322e'/%3E%3Cpath fill='%23c9d4a0' d='m16 3 3.2 7.3 7.8-1-4.8 6.7 4.8 6.7-7.8-1L16 29l-3.2-7.3-7.8 1 4.8-6.7L5 9.3l7.8 1z'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%229%22%20fill%3D%22%2367449a%22/%3E%3Cpath%20d%3D%22M5%208q6-1%2011%203%205-4%2011-3v15q-6-1-11%203-5-4-11-3Zm11%203v15%22%20fill%3D%22none%22%20stroke%3D%22%23fff9db%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="course.css"><link rel="stylesheet" href="exercise.css"><link rel="stylesheet" href="redesign.css">
-<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="storybook.css">
 <script src="theme.js"></script>
 <script src="data.js" defer></script><script src="letter-audio.js" defer></script><script src="app.js" defer></script><script src="progress.js" defer></script><script src="exercise.js" defer></script><script src="course.js" defer></script>
 </head>
@@ -16,6 +16,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true" focusable="false">
 <defs>
 <symbol id="brand-flower" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.55"><path d="M16 2.5c2.6 4.7 3.4 8.6 0 13.5-3.4-4.9-2.6-8.8 0-13.5Zm0 27c-2.6-4.7-3.4-8.6 0-13.5 3.4 4.9 2.6 8.8 0 13.5Zm-13.5-13.5c4.7-2.6 8.6-3.4 13.5 0-4.9 3.4-8.8 2.6-13.5 0Zm27 0c-4.7 2.6-8.6 3.4-13.5 0 4.9-3.4 8.8-2.6 13.5 0Z"/><path d="M6.5 6.5c4.9 1 8.4 4.6 9.5 9.5-4.9-1.1-8.5-4.6-9.5-9.5Zm19 19c-4.9-1-8.4-4.6-9.5-9.5 4.9 1.1 8.5 4.6 9.5 9.5Zm0-19c-1 4.9-4.6 8.4-9.5 9.5 1.1-4.9 4.6-8.5 9.5-9.5Zm-19 19c1-4.9 4.6-8.4 9.5-9.5-1.1 4.9-4.6 8.5-9.5 9.5Z"/></g></symbol>
+<symbol id="sketch-book" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7q7-2 13 3 6-5 13-3v18q-7-2-13 3-6-5-13-3Z"/><path d="M16 10v17M7 12l5 2m8 0 5-2"/></g></symbol>
+<symbol id="nav-cards" viewBox="0 0 24 24"><path d="m6 16-2 .2L2.5 5.5 14 4l.4 2.4"/><rect x="7.5" y="7.5" width="13.5" height="13" rx="2.5"/><path d="M12 12.5h5m-5 3.5h3"/></symbol>
+<symbol id="nav-review" viewBox="0 0 24 24"><path d="M5 8.5a8 8 0 1 1-1 6M4 3.5v5h5M12 8v4l3 2"/></symbol>
+<symbol id="nav-words" viewBox="0 0 24 24"><path d="M6 4.5h12a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-6L7 21v-3.5H6a3 3 0 0 1-3-3v-7a3 3 0 0 1 3-3Z"/><path d="M7.5 9h9m-9 4h6"/></symbol>
+<symbol id="nav-progress" viewBox="0 0 24 24"><path d="M3 20h18M6 16v-3m6 3V9m6 7V5"/></symbol>
 <symbol id="right" viewBox="0 0 24 24"><path d="M4.5 12h14M13 6l6 6-6 6"/></symbol><symbol id="left" viewBox="0 0 24 24"><path d="M19.5 12h-14M11 6l-6 6 6 6"/></symbol><symbol id="flip" viewBox="0 0 24 24"><path d="M5 10a7 7 0 0 1 12-4l2 2M19 3.5V8h-4.5M19 14a7 7 0 0 1-12 4l-2-2m0 4.5V16h4.5"/></symbol>
 <symbol id="audio-speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
 <symbol id="audio-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5" fill="currentColor" stroke="none"/></symbol>
@@ -23,16 +28,30 @@
 <symbol id="grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></symbol>
 <pattern id="weave" width="90" height="90" patternUnits="userSpaceOnUse"><g fill="none" stroke="#bfd1b1" stroke-width=".85"><path d="m45 2 10 18 20-5-5 20 18 10-18 10 5 20-20-5-10 18-10-18-20 5 5-20L2 45l18-10-5-20 20 5Z"/><path d="m45 15 9 10 12-1-1 12 10 9-10 9 1 12-12-1-9 10-9-10-12 1 1-12-10-9 10-9-1-12 12 1Z"/><path d="m0 0 20 20m50 0L90 0M0 90l20-20m50 0 20 20"/></g></pattern>
 </defs></svg>
-<header class="mast"><div class="bar container"><a class="brand" href="#alphabet" aria-label="Харф, к алфавиту"><span class="seal"><svg><use href="#brand-flower"/></svg></span><span>Харф</span><span class="brand-ar" lang="ar" dir="rtl">ا</span></a><span class="mast-note"><i></i> Практикум чтения</span><fieldset class="theme-switch"><legend class="sr">Тема оформления</legend>
+<header class="mast"><div class="bar container"><a class="brand" href="#alphabet" aria-label="Харф, к алфавиту"><span class="seal"><svg aria-hidden="true"><use href="#sketch-book"/></svg></span><span>Харф</span><span class="brand-ar" lang="ar" dir="rtl">ا</span></a><span class="mast-note"><i></i> Практикум чтения</span><fieldset class="theme-switch"><legend class="sr">Тема оформления</legend>
 <label><input type="radio" name="harf-theme" value="light" checked><span><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>Светлая</span></label>
 <label><input type="radio" name="harf-theme" value="dark"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.2 14A8.3 8.3 0 0 1 10 3.8 8.7 8.7 0 1 0 20.2 14Z"/></svg>Тёмная</span></label>
 </fieldset></div></header>
 <main id="main" class="container">
-<nav class="tabs" aria-label="Разделы практикума"><a href="#alphabet" aria-current="page">Карточки</a><a href="#lessons">Уроки</a><a href="#review">Трудные</a><a href="#words">Слова</a><a href="#progress">Прогресс</a></nav>
+<nav class="tabs" aria-label="Разделы практикума"><a href="#alphabet" aria-current="page"><svg class="line-ico" aria-hidden="true" focusable="false"><use href="#nav-cards"/></svg>Карточки</a><a href="#lessons"><svg class="line-ico" aria-hidden="true" focusable="false"><use href="#book"/></svg>Уроки</a><a href="#review"><svg class="line-ico" aria-hidden="true" focusable="false"><use href="#nav-review"/></svg>Трудные</a><a href="#words"><svg class="line-ico" aria-hidden="true" focusable="false"><use href="#nav-words"/></svg>Слова</a><a href="#progress"><svg class="line-ico" aria-hidden="true" focusable="false"><use href="#nav-progress"/></svg>Прогресс</a></nav>
 <section class="screen" id="alphabet" aria-labelledby="page-title">
-<div class="intro"><p class="eyebrow"><span class="rule"></span> АРАБСКОЕ ПИСЬМО <span class="dot">/</span> КАРТОЧКИ</p>
+<div class="intro atlas-intro">
+<p class="eyebrow"><span class="rule"></span> БУКВАРЬ <span class="dot">/</span> 28 БУКВ</p>
 <h1 id="page-title">Арабский алфавит<span class="period">.</span></h1>
-<p class="lede">Знакомьтесь с буквами по одной. Переверните карточку, чтобы увидеть название и формы в слове.</p></div>
+<p class="lede">Послушайте название буквы. Под карточкой есть подсказка, как звучит буква в слове, а на обороте показаны её формы.</p>
+<svg class="book-guide" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 182">
+<!-- An original ink-and-paper mascot. Decorative only: never competes with the letter being learnt. -->
+<path fill="currentColor" opacity=".14" d="M17 130c-9-24 10-49 32-55C50 32 79 6 115 13c31-13 63-4 76 17 26-4 53 19 51 41 20 24 4 57-21 62-18 25-54 31-87 25-44 10-85 5-101-13Z"/>
+<g fill="none" stroke="var(--draw)" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="130" cy="158" rx="57" ry="5" stroke="none" fill="var(--draw)" opacity=".12"/>
+<g stroke-width="3">
+<path d="m70 66 8 1m-13-8 7 3m134 39 5-7m0 14 8-2"/>
+<path d="m105 131-3 17-11 5q-5 6 12 4l10-2 3-22m27 1 5 15 13-3q8-1 8 4 0 4-19 8-5 1-7-3l-9-18" fill="var(--draw)"/>
+<path d="M85 83q-13 11-27-5" stroke-width="4"/><path d="M59 81q-7 0-12-8-4-7 1-7 3 0 6 4-2-9 2-10 4 0 6 8 2-5 5-4 5 3-4 11Z" fill="#fff3cd"/>
+<path d="M165 94q15-1 21-15" stroke-width="4"/><path d="M182 82q-6-6-4-10 2-3 6 1-1-9 2-11 4 0 5 9 2-6 6-6 5 4-4 13l-6 6Z" fill="#fff3cd"/>
+<g transform="rotate(-9 129 90)"><path d="m94 44 66-3q5 0 6 5l5 81q1 7-5 9l-65 6q-8 0-9-8l-5-76Z" fill="#efab76"/><path d="m96 40 61-4q7 0 8 7l4 79-2 7-65 5q-8 0-9-7l-4-77Z" fill="#fff3cd"/><path d="m92 42 61-5q8-1 9 7l5 77-68 6q-8 1-9-9l-4-66q-1-9 6-10Z" fill="#64c8b3"/><path d="m99 43 6 82" opacity=".55"/><path d="m110 53 35-3" stroke="#fff3cd"/><g stroke-width="2"><path d="m128 59 3 5 5 1-4 4 0 5-5-2-4 2 0-5-3-4 5-1Z" fill="#ffe17f"/></g><ellipse cx="118" cy="88" rx="2" ry="4" fill="var(--draw)"/><ellipse cx="145" cy="86" rx="2" ry="4" fill="var(--draw)"/><path d="M124 99q8 6 15-2"/><path d="m111 94 4-1m31-2 4-1" stroke="#d98670" stroke-width="4"/></g>
+<path d="m47 110 3 8 8 3-8 3-3 8-3-8-7-3 7-3Z" fill="#ffcd64"/><path d="m212 39 3 8 7 3-7 3-3 8-3-8-7-3 7-3Z" fill="#ffcd64"/><path d="m63 34 3 4m7-8 1 4"/>
+</g></g></svg></div>
 <div class="desk">
 <section class="trainer" aria-labelledby="card-heading"><div class="section-top"><h2 id="card-heading"><svg class="line-ico"><use href="#book"/></svg> Карточки букв</h2><span class="index-text" id="card-count">01 / 28</span></div>
 <div class="letter-specimen" id="alphabet-specimen"><button type="button" class="card" id="flip-card" aria-expanded="false" aria-describedby="fliphint">
@@ -42,7 +61,7 @@
 </button></div><span class="sr" id="fliphint">Нажмите, чтобы перевернуть карточку.</span>
 <div class="move-row"><button type="button" class="prev flat-btn" id="prev" aria-label="Предыдущая буква"><svg class="line-ico"><use href="#left"/></svg> Назад</button><div class="rail" aria-hidden="true"><i id="rail-fill"></i></div><button type="button" class="next flat-btn" id="next" aria-label="Следующая буква">Дальше <svg class="line-ico"><use href="#right"/></svg></button></div>
 </section>
-<section class="atlas" aria-labelledby="atlas-heading"><div class="atlas-header"><p class="eyebrow">УКАЗАТЕЛЬ</p><h2 id="atlas-heading">Все буквы</h2><p>Нажмите букву, чтобы увидеть и услышать её.</p></div><div class="letter-grid" id="letter-grid" aria-label="Буквы алфавита справа налево" dir="rtl"></div><div class="atlas-foot"><span aria-hidden="true">←</span> Направление чтения: справа налево</div></section>
+<section class="atlas" aria-labelledby="atlas-heading"><div class="atlas-header"><p class="eyebrow">БУКВЕННАЯ КОЛЛЕКЦИЯ</p><h2 id="atlas-heading">Все буквы</h2><p>Нажмите букву, чтобы увидеть и услышать её.</p></div><div class="letter-grid" id="letter-grid" aria-label="Буквы алфавита справа налево" dir="rtl"></div><div class="atlas-foot"><span aria-hidden="true">←</span> Направление чтения: справа налево</div></section>
 </div></section>
 <section class="screen" id="course" hidden aria-label="Уроки"></section>
 <noscript>Для работы карточек включите JavaScript в браузере.</noscript>

@@ -122,7 +122,7 @@
  }
  function lesson(){
   window.HARF_AUDIO.stop();
-  root.replaceChildren(division(),top('УРОК '+pf(active+1)+' / КАРТОЧКИ','Четыре буквы','Рассмотрите буквы и их формы. После четвёртой карточки можно перейти к тесту.'));
+  root.replaceChildren(division(),top('УРОК '+pf(active+1)+' / КАРТОЧКИ','Четыре буквы','Под буквой — приблизительное звучание по-русски. Кнопка со звуком читает название буквы. После четырёх карточек — тест.'));
   let shell=node('div','lesson-study'),l=pool(active)[card];
   let step=node('div','step-line');step.append(node('strong','','Знакомство с буквами'),node('span','index-text',(card+1)+' / 4'));
   const btn=action('',()=>{revealed=!revealed;lesson();root.querySelector('.study-flip').focus({preventScroll:true});},'card study-flip'+(revealed?' back':''));
@@ -135,7 +135,7 @@
   let progress=node('div','four-pips');for(let i=0;i<4;i++){let p=node('i',i<=card?'on':'');progress.append(p);}
   bar.append(back,progress,action(card===3?'К тесту →':'Дальше →',()=>{if(card===3){start();}else{card++;revealed=false;lesson();}}));
   const specimen=node('div','letter-specimen'),listen=window.HARF_AUDIO.create(); listen.setLetter(l);
-  specimen.append(btn,listen.host);shell.append(step,specimen,bar);root.append(shell);
+  specimen.append(btn,listen.host);shell.append(step,specimen,window.HARF_PRONUNCIATION(l),bar);root.append(shell);
  }
  function start(){window.HARF_AUDIO.stop();round=makeRound(pool(active));stage='quiz';nextQuestion();saveRound();quiz();titleFocus();}
  function quiz(){

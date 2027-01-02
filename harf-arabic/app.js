@@ -10,11 +10,29 @@
     flip.disabled=true; $('prev').disabled=true; $('next').disabled=true; return;
   }
   const letters = data.letters, key = 'harf.card.v1';
-  let index=0, back=false;
+  // Shared between the free atlas and lesson study cards; never rendered during a test.
+  function pronunciation(letter) {
+    const box=el('section','pronunciation letter-transcription');
+    box.setAttribute('aria-label','Произношение буквы');
+    const sound=data.sounds?.[letter.letter];
+    if(!sound){box.hidden=true;return box;}
+    const row=el('p','pron-row'),ipa=el('bdi','pron-ipa',sound.ipa);
+    ipa.dir='ltr';ipa.title='Международный фонетический алфавит';
+    row.append(el('span','pron-label','Звук в слове: '),el('strong','pron-sound',sound.ru),document.createTextNode(' '),ipa);
+    box.append(row,el('p','pron-hint',sound.hint));
+    return box;
+  }
+  window.HARF_PRONUNCIATION=pronunciation;
+  let index=0, back=false, soundBox=null;
   const listen = window.HARF_AUDIO.create(); $('alphabet-specimen').append(listen.host);
   try {const saved=Number(localStorage.getItem(key)); if(Number.isInteger(saved) && saved>=0 && saved<letters.length) index=saved;} catch(_) {}
   function draw(animate=true) {
     const l=letters[index]; listen.setLetter(l);
+    if(!soundBox || soundBox.dataset.letter!==String(l.id)){
+      const nextBox=pronunciation(l);nextBox.dataset.letter=String(l.id);
+      if(soundBox)soundBox.replaceWith(nextBox);else $('alphabet-specimen').after(nextBox);
+      soundBox=nextBox;
+    }
     $('card-count').textContent=String(index+1).padStart(2,'0')+' / '+letters.length;
     $('rail-fill').style.width=((index+1)*100/letters.length)+'%';
     $('face-label').textContent=back?'ОБОРОТНАЯ СТОРОНА':'ЛИЦЕВАЯ СТОРОНА';
